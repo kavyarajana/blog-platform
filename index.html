@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Platform - Thiranex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h1>Thiranex Blog</h1>
+    <div id="nav-links"></div>
+  </nav>
+
+  <div class="container">
+    <!-- Auth Section -->
+    <div id="auth-section" class="section">
+      <div id="login-form">
+        <h2>Login</h2>
+        <input type="email" id="login-email" placeholder="Email">
+        <input type="password" id="login-password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p>New user? <a href="#" onclick="showRegister()">Register</a></p>
+      </div>
+
+      <div id="register-form" class="hidden">
+        <h2>Register</h2>
+        <input type="text" id="reg-username" placeholder="Username">
+        <input type="email" id="reg-email" placeholder="Email">
+        <input type="password" id="reg-password" placeholder="Password">
+        <button onclick="register()">Register</button>
+        <p>Have account? <a href="#" onclick="showLogin()">Login</a></p>
+      </div>
+    </div>
+
+    <!-- Blog Section -->
+    <div id="blog-section" class="section hidden">
+      <h2>Welcome, <span id="username-display"></span>!</h2>
+
+      <div class="create-post">
+        <h3>Create New Post</h3>
+        <input type="text" id="post-title" placeholder="Post Title">
+        <textarea id="post-content" placeholder="Write your blog..."></textarea>
+        <button onclick="createPost()">Publish Post</button>
+      </div>
+
+      <h3>All Posts</h3>
+      <div id="posts-container"></div>
+    </div>
+
+    <!-- Single Post Section -->
+    <div id="single-post-section" class="section hidden">
+      <button onclick="showBlogSection()">← Back</button>
+      <div id="single-post-content"></div>
+
+      <div class="comments-section">
+        <h3>Comments</h3>
+        <div id="comments-container"></div>
+        <textarea id="comment-text" placeholder="Add a comment..."></textarea>
+        <button onclick="addComment()">Post Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
